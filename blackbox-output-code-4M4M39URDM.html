@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gantt Chart Generator - Professional Project Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Gantt Chart Pro</span>
+                </div>
+                <p class="tagline">Professional Project Timeline Generator</p>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Control Panel -->
+            <aside class="control-panel">
+                <div class="panel-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Project Settings</h3>
+                    <div class="input-group">
+                        <label>Project Name</label>
+                        <input type="text" id="projectName" value="Website Development Project" placeholder="Enter project name">
+                    </div>
+                    <div class="input-group">
+                        <label>Start Date</label>
+                        <input type="date" id="startDate" value="2024-01-01">
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-tasks"></i> Tasks Configuration</h3>
+                    <div class="input-group">
+                        <label>Tasks (JSON Format)</label>
+                        <textarea id="tasksInput" spellcheck="false">[
+  {
+    "name": "Project Planning",
+    "start": "2024-01-01",
+    "duration": 5,
+    "color": "#6366f1",
+    "progress": 100
+  },
+  {
+    "name": "UI/UX Design",
+    "start": "2024-01-06",
+    "duration": 10,
+    "color": "#8b5cf6",
+    "progress": 100
+  },
+  {
+    "name": "Frontend Development",
+    "start": "2024-01-16",
+    "duration": 20,
+    "color": "#06b6d4",
+    "progress": 65
+  },
+  {
+    "name": "Backend Development",
+    "start": "2024-01-26",
+    "duration": 25,
+    "color": "#10b981",
+    "progress": 40
+  },
+  {
+    "name": "Testing & QA",
+    "start": "2024-02-20",
+    "duration": 10,
+    "color": "#f59e0b",
+    "progress": 0
+  },
+  {
+    "name": "Deployment",
+    "start": "2024-03-01",
+    "duration": 5,
+    "color": "#ef4444",
+    "progress": 0
+  }
+]</textarea>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-magic"></i> Quick Actions</h3>
+                    <div class="button-stack">
+                        <button onclick="generateChart()" class="btn-primary btn-full">
+                            <i class="fas fa-sync-alt"></i> Generate Chart
+                        </button>
+                        <button onclick="downloadOneClick()" class="btn-download btn-full">
+                            <i class="fas fa-download"></i> One-Click Download All
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-file-export"></i> Export Options</h3>
+                    <div class="export-grid">
+                        <button onclick="exportPNG()" class="btn-export">
+                            <i class="fas fa-image"></i>
+                            <span>PNG Image</span>
+                        </button>
+                        <button onclick="exportExcel()" class="btn-export btn-excel">
+                            <i class="fas fa-file-excel"></i>
+                            <span>Excel</span>
+                        </button>
+                        <button onclick="exportJSON()" class="btn-export">
+                            <i class="fas fa-file-code"></i>
+                            <span>JSON</span>
+                        </button>
+                        <button onclick="exportCSV()" class="btn-export">
+                            <i class="fas fa-file-csv"></i>
+                            <span>CSV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Task</h3>
+                    <div class="add-task-form">
+                        <input type="text" id="newTaskName" placeholder="Task name">
+                        <input type="date" id="newTaskStart">
+                        <input type="number" id="newTaskDuration" placeholder="Days" min="1">
+                        <button onclick="addNewTask()" class="btn-secondary btn-full">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Chart Area -->
+            <main class="chart-area">
+                <div class="chart-toolbar">
+                    <div class="toolbar-left">
+                        <h2 id="chartTitle">Website Development Project</h2>
+                        <span class="date-range" id="dateRange">Jan 01, 2024 - Mar 05, 2024</span>
+                    </div>
+                    <div class="toolbar-right">
+                        <button onclick="zoomIn()" class="toolbar-btn" title="Zoom In">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                        <button onclick="zoomOut()" class="toolbar-btn" title="Zoom Out">
+                            <i class="fas fa-search-minus"></i>
+                        </button>
+                        <button onclick="resetZoom()" class="toolbar-btn" title="Reset Zoom">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                        </button>
+                        <button onclick="toggleGrid()" class="toolbar-btn" title="Toggle Grid">
+                            <i class="fas fa-th"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chart-wrapper" id="chartWrapper">
+                    <div class="gantt-chart" id="ganttChart">
+                        <!-- Chart will be rendered here -->
+                    </div>
+                </div>
+
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: linear-gradient(90deg, #6366f1 0%, #a855f7 100%);"></span>
+                        <span>Completed</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: linear-gradient(90deg, #06b6d4 0%, #22d3ee 100%);"></span>
+                        <span>In Progress</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);"></span>
+                        <span>Not Started</span>
+                    </div>
+                    <div class="legend-item today-marker">
+                        <span class="today-line-sample"></span>
+                        <span>Today</span>
+                    </div>
+                </div>
+
+                <div class="error-container" id="errorContainer"></div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Gantt Chart Generator - Create professional project timelines</p>
+        </footer>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
